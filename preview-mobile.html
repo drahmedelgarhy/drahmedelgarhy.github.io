@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GOLDPRICE — Mobile &amp; Responsive Live Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #050506; color: #F5F6F8;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+    }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 14px; background: #0B0B0F;
+      border-bottom: 1px solid rgba(212, 168, 71, 0.28); font-size: 12px;
+    }
+    .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .brand { color: #DFBE6F; font-weight: 800; }
+    .badge {
+      font-size: 10px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(57, 217, 138, 0.12); color: #39D98A;
+      border: 1px solid rgba(57, 217, 138, 0.35); font-weight: 700;
+    }
+    button {
+      background: #14151C; color: #D4D7DE; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    button:hover { border-color: rgba(212, 168, 71, 0.5); color: #fff; }
+    button.active { background: rgba(212, 168, 71, 0.2); border-color: #D4A847; color: #F2DF9F; }
+    .stage {
+      flex: 1; display: flex; align-items: flex-start; justify-content: center;
+      overflow: auto; padding: 16px; background: #070709;
+    }
+    .frame-wrap {
+      width: 390px; height: 844px; max-width: 100%;
+      border: 1px solid rgba(212, 168, 71, 0.35); border-radius: 22px;
+      overflow: hidden; background: #050506; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+      resize: both; transition: width 0.2s ease, height 0.2s ease, border-radius 0.2s ease;
+    }
+    .frame-wrap.full { width: 100%; height: 100%; border-radius: 10px; }
+    iframe { width: 100%; height: 100%; border: 0; background: #050506; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="group">
+      <span class="brand">GOLDPRICE Staging Preview</span>
+      <span class="badge">Live Real Prices • Safe Read-Only Staging</span>
+    </div>
+    <div class="group" id="routes">
+      <button data-route="/?signalsMode=real">الرئيسية (حي)</button>
+      <button data-route="/signals?signalsMode=real">الإشارات الحقيقية</button>
+      <button data-route="/signals?signalsMode=test#signal-cards" class="active">اختبار الحالات الـ5</button>
+      <button data-route="/signals?signalsMode=test&signal=test_sig_live_buy_xau">تفاصيل الإشارة</button>
+      <button data-route="/signals?signalsMode=real#signals-history">سجل الإشارات</button>
+    </div>
+    <div class="group" id="sizes">
+      <button data-w="390" data-h="844" class="active">Mobile 390×844</button>
+      <button data-w="430" data-h="932">Mobile 430×932</button>
+      <button data-w="768" data-h="1024">Tablet 768px</button>
+      <button data-w="full" data-h="full">Desktop 100%</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="frame-wrap" id="wrap">
+      <iframe id="frame" src="/signals?signalsMode=test#signal-cards" title="GOLDPRICE Live Preview"></iframe>
+    </div>
+  </div>
+  <script>
+    const frame = document.getElementById('frame');
+    const wrap = document.getElementById('wrap');
+    document.querySelectorAll('#routes button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#routes button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        frame.src = btn.dataset.route;
+      });
+    });
+    document.querySelectorAll('#sizes button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sizes button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.w === 'full') {
+          wrap.classList.add('full');
+          wrap.style.width = '100%';
+          wrap.style.height = '100%';
+        } else {
+          wrap.classList.remove('full');
+          wrap.style.width = btn.dataset.w + 'px';
+          wrap.style.height = btn.dataset.h + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

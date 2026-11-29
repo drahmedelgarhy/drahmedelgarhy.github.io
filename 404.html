@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <script src="/preview-sandbox-shim.js?v=1795958099154"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050506" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="أسعار الذهب | Gold Price" />
+    <meta name="application-name" content="أسعار الذهب | Gold Price" />
+    <script>
+      /* ES5-safe Legacy Android WebView (Chrome 80-98) Runtime Polyfills — runs before ANY module executes */
+      (function () {
+        if (typeof globalThis === 'undefined') {
+          try { window.globalThis = window; } catch (_) {}
+        }
+        if (typeof Object.hasOwn !== 'function') {
+          Object.hasOwn = function (obj, prop) {
+            return obj != null && Object.prototype.hasOwnProperty.call(Object(obj), prop);
+          };
+        }
+        if (typeof window.structuredClone !== 'function') {
+          window.structuredClone = function (value) {
+            if (value === null || typeof value !== 'object') return value;
+            if (value instanceof Date) return new Date(value.getTime());
+            if (value instanceof RegExp) return new RegExp(value.source, value.flags);
+            try { return JSON.parse(JSON.stringify(value)); } catch (_) { return value; }
+          };
+        }
+        if (!Array.prototype.at) {
+          Object.defineProperty(Array.prototype, 'at', {
+            value: function (n) {
+              n = Math.trunc(n) || 0;
+              if (n < 0) n += this.length;
+              if (n < 0 || n >= this.length) return undefined;
+              return this[n];
+            },
+            writable: true, enumerable: false, configurable: true
+          });
+        }
+        if (!String.prototype.at) {
+          Object.defineProperty(String.prototype, 'at', {
+            value: function (n) {
+              n = Math.trunc(n) || 0;
+              if (n < 0) n += this.length;
+              if (n < 0 || n >= this.length) return undefined;
+              return this.charAt(n);
+            },
+            writable: true, enumerable: false, configurable: true
+          });
+        }
+        if (!String.prototype.replaceAll) {
+          Object.defineProperty(String.prototype, 'replaceAll', {
+            value: function (search, replacement) {
+              if (search instanceof RegExp) {
+                if (!search.global) throw new TypeError('replaceAll called with non-global RegExp');
+                return this.replace(search, replacement);
+              }
+              return this.split(String(search)).join(String(replacement));
+            },
+            writable: true, enumerable: false, configurable: true
+          });
+        }
+        if (!Array.prototype.findLast) {
+          Object.defineProperty(Array.prototype, 'findLast', {
+            value: function (predicate, thisArg) {
+              for (var i = this.length - 1; i >= 0; i--) {
+                if (predicate.call(thisArg, this[i], i, this)) return this[i];
+              }
+              return undefined;
+            },
+            writable: true, enumerable: false, configurable: true
+          });
+        }
+        if (!Array.prototype.findLastIndex) {
+          Object.defineProperty(Array.prototype, 'findLastIndex', {
+            value: function (predicate, thisArg) {
+              for (var i = this.length - 1; i >= 0; i--) {
+                if (predicate.call(thisArg, this[i], i, this)) return i;
+              }
+              return -1;
+            },
+            writable: true, enumerable: false, configurable: true
+          });
+        }
+        if (!Array.prototype.toSorted) {
+          Object.defineProperty(Array.prototype, 'toSorted', {
+            value: function (compareFn) {
+              return this.slice().sort(compareFn);
+            },
+            writable: true, enumerable: false, configurable: true
+          });
+        }
+        if (!Array.prototype.toReversed) {
+          Object.defineProperty(Array.prototype, 'toReversed', {
+            value: function () {
+              return this.slice().reverse();
+            },
+            writable: true, enumerable: false, configurable: true
+          });
+        }
+        if (typeof Promise !== 'undefined' && typeof Promise.allSettled !== 'function') {
+          Promise.allSettled = function (promises) {
+            return Promise.all(Array.prototype.slice.call(promises).map(function (p) {
+              return Promise.resolve(p).then(
+                function (value) { return { status: 'fulfilled', value: value }; },
+                function (reason) { return { status: 'rejected', reason: reason }; }
+              );
+            }));
+          };
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          var key = 'goldprice_theme_preference';
+          var pref = localStorage.getItem(key);
+          if (pref !== 'light' && pref !== 'dark' && pref !== 'auto') {
+            pref = 'dark';
+          }
+          var resolved = pref;
+          if (pref === 'auto') {
+            var hour = (new Date().getUTCHours() + 2) % 24;
+            try {
+              var parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Africa/Cairo',
+                hour: '2-digit',
+                hourCycle: 'h23',
+              }).formatToParts(new Date());
+              for (var i = 0; i < parts.length; i++) {
+                if (parts[i].type === 'hour') {
+                  var h = parseInt(parts[i].value, 10);
+                  if (!isNaN(h)) hour = h === 24 ? 0 : h;
+                  break;
+                }
+              }
+            } catch (_) {}
+            resolved = hour >= 7 && hour <= 17 ? 'light' : 'dark';
+          }
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(resolved);
+          root.dataset.theme = resolved;
+          root.dataset.themePreference = pref;
+          root.style.colorScheme = resolved;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', resolved === 'light' ? '#F8F5EE' : '#050506');
+          }
+        } catch (_) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <script>
+      /* ES5-safe Zero-White-Screen Boot Watchdog & Pre-React Diagnostics Bridge */
+      (function () {
+        var bootStartMs = Date.now();
+        var state = {
+          bootStartMs: bootStartMs,
+          mounted: false,
+          startupDurationMs: 0,
+          errors: [],
+          failedResources: [],
+          slowTimer: null,
+          stallTimer: null,
+        };
+
+        function sanitizeUrlPath(raw) {
+          try {
+            var u = new URL(String(raw || ''), window.location.origin);
+            return (u.pathname || '/').slice(0, 140);
+          } catch (_) {
+            return String(raw || '').split(/[?#]/)[0].slice(0, 140);
+          }
+        }
+
+        function sanitizeMsg(raw) {
+          return String(raw || '')
+            .replace(/Bearer\s+[A-Za-z0-9._-]+/gi, 'Bearer [redacted]')
+            .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[email]')
+            .slice(0, 220);
+        }
+
+        function isArabicUi() {
+          try {
+            var lang = document.documentElement.lang || localStorage.getItem('goldpulse_lang') || '';
+            return lang === 'ar';
+          } catch (_) {
+            return true;
+          }
+        }
+
+        function notifyNative(method, arg) {
+          try {
+            var b = window.GoldPriceNativeBridge;
+            if (b && typeof b[method] === 'function') {
+              b[method](arg);
+            }
+          } catch (_) {}
+        }
+
+        function safeRetryReload(clean) {
+          try {
+            var now = Date.now();
+            var lastReload = parseInt(sessionStorage.getItem('gp_boot_last_reload_ms') || '0', 10) || 0;
+            var reloadCount = parseInt(sessionStorage.getItem('gp_boot_reload_count') || '0', 10) || 0;
+            if (now - lastReload > 90000) reloadCount = 0;
+            sessionStorage.setItem('gp_boot_last_reload_ms', String(now));
+            sessionStorage.setItem('gp_boot_reload_count', String(reloadCount + 1));
+          } catch (_) {}
+
+          if (clean) {
+            try {
+              if ('caches' in window && window.caches && window.caches.keys) {
+                window.caches.keys().then(function (keys) {
+                  keys.forEach(function (k) { window.caches.delete(k); });
+                });
+              }
+              if ('serviceWorker' in navigator && navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  regs.forEach(function (r) { r.unregister(); });
+                });
+              }
+            } catch (_) {}
+            if (window.GoldPriceNativeBridge && typeof window.GoldPriceNativeBridge.requestCleanReload === 'function') {
+              try {
+                window.GoldPriceNativeBridge.requestCleanReload();
+                return;
+              } catch (_) {}
+            }
+          }
+          window.location.reload();
+        }
+
+        function renderRecoveryScreen(reason) {
+          if (state.mounted) return;
+          var root = document.getElementById('root');
+          if (!root) return;
+          var ar = isArabicUi();
+          notifyNative('onBootFailed', sanitizeMsg(reason || 'boot_timeout'));
+          root.innerHTML =
+            '<div dir="' + (ar ? 'rtl' : 'ltr') + '" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#050506;color:#F5F6F8;font-family:system-ui,-apple-system,sans-serif;padding:28px 20px;text-align:center;box-sizing:border-box;">' +
+              '<div style="width:56px;height:56px;border-radius:18px;border:1px solid rgba(201,162,75,0.55);background:linear-gradient(145deg,#1A1710,#0B0B0F);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#DFBE6F;">GP</div>' +
+              '<div style="font-size:18px;font-weight:800;color:#F5F6F8;">' +
+                (ar ? 'تعذر إكمال تحميل الشاشة الرئيسية' : 'Unable to Finish Loading Home Screen') +
+              '</div>' +
+              '<div style="max-width:340px;font-size:13px;line-height:1.65;color:#B4B9C4;">' +
+                (ar
+                  ? 'حدث تأخير أو خطأ مؤقت أثناء تشغيل واجهة GOLDPRICE. بياناتك وحسابك آمنان — يمكنك إعادة المحاولة أو تنظيف الكاش المؤقت.'
+                  : 'A temporary loading issue occurred while starting GOLDPRICE. Your account and data are safe — tap Retry or Clean Reload below.') +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px;">' +
+                '<button id="gp-boot-retry-btn" type="button" style="padding:12px 22px;border-radius:14px;border:none;background:#C9A24B;color:#050506;font-weight:800;font-size:13px;cursor:pointer;">' +
+                  (ar ? 'إعادة المحاولة' : 'Retry') +
+                '</button>' +
+                '<button id="gp-boot-clean-btn" type="button" style="padding:12px 20px;border-radius:14px;border:1px solid rgba(214,218,226,0.22);background:#14151C;color:#F5F6F8;font-weight:700;font-size:13px;cursor:pointer;">' +
+                  (ar ? 'تنظيف الكاش وإعادة التشغيل' : 'Clean Reload') +
+                '</button>' +
+              '</div>' +
+            '</div>';
+          var retryBtn = document.getElementById('gp-boot-retry-btn');
+          var cleanBtn = document.getElementById('gp-boot-clean-btn');
+          if (retryBtn) retryBtn.onclick = function () { safeRetryReload(false); };
+          if (cleanBtn) cleanBtn.onclick = function () { safeRetryReload(true); };
+        }
+
+        function showSlowHint() {
+          if (state.mounted) return;
+          var hintEl = document.getElementById('gp-boot-slow-hint');
+          if (hintEl) {
+            hintEl.style.display = 'flex';
+          }
+        }
+
+        window.addEventListener('error', function (ev) {
+          var target = ev && ev.target;
+          if (target && target !== window && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
+            var resPath = sanitizeUrlPath(target.src || target.href);
+            if (state.failedResources.length < 15) {
+              state.failedResources.push({ tag: target.tagName, path: resPath, ts: Date.now() });
+            }
+            if (!state.mounted && (target.tagName === 'SCRIPT' || resPath.indexOf('/assets/') !== -1)) {
+              renderRecoveryScreen('failed_resource:' + resPath);
+            }
+            return;
+          }
+          var msg = sanitizeMsg(ev && (ev.message || (ev.error && ev.error.message)));
+          if (msg && state.errors.length < 15) {
+            state.errors.push({ type: 'window_error', message: msg, ts: Date.now() });
+          }
+          if (!state.mounted && msg) {
+            renderRecoveryScreen('js_init_error:' + msg);
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          var reason = ev && ev.reason;
+          var msg = sanitizeMsg(reason && reason.message ? reason.message : String(reason || 'unhandled_rejection'));
+          if (msg && state.errors.length < 15) {
+            state.errors.push({ type: 'unhandled_rejection', message: msg, ts: Date.now() });
+          }
+        });
+
+        state.slowTimer = window.setTimeout(showSlowHint, 5500);
+        state.stallTimer = window.setTimeout(function () {
+          if (!state.mounted) renderRecoveryScreen('boot_watchdog_timeout_11s');
+        }, 11500);
+
+        window.__GP_BOOT__ = {
+          state: state,
+          markMounted: function () {
+            if (state.mounted) return state.startupDurationMs;
+            state.mounted = true;
+            state.startupDurationMs = Math.max(1, Date.now() - state.bootStartMs);
+            if (state.slowTimer) { window.clearTimeout(state.slowTimer); state.slowTimer = null; }
+            if (state.stallTimer) { window.clearTimeout(state.stallTimer); state.stallTimer = null; }
+            notifyNative('onAppMounted', state.startupDurationMs);
+            return state.startupDurationMs;
+          },
+          showFatalRecovery: function (reason) {
+            state.mounted = false;
+            renderRecoveryScreen(reason || 'react_mount_exception');
+          },
+          requestCleanReload: function () {
+            safeRetryReload(true);
+          },
+        };
+      })();
+    </script>
+    <style>
+      html, body, #root { margin: 0; padding: 0; min-height: 100%; background-color: #050506; color: #F6F7F9; }
+      html.light, html.light body { background-color: #F8F5EE; color: #171614; color-scheme: light; }
+      html.dark, html.dark body { background-color: #050506; color: #F6F7F9; color-scheme: dark; }
+      @keyframes gpBootSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+    </style>
+    <meta name="description" content="أسعار الذهب اليوم في مصر والعالم، أسعار الفوركس والعملات الحية، مؤشر الذهب، الفضة، العملات الرقمية، الرسوم البيانية التفاعلية، التحليل الذكي والأدوات المالية." />
+    <script>
+      (function () {
+        if (typeof window === 'undefined') return;
+        window.__GP_DEFERRED_PWA_PROMPT__ = window.__GP_DEFERRED_PWA_PROMPT__ || null;
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          window.__GP_DEFERRED_PWA_PROMPT__ = e;
+          try { window.dispatchEvent(new Event('gp:pwa-prompt-ready')); } catch (_) {}
+        });
+        window.addEventListener('appinstalled', function () {
+          window.__GP_DEFERRED_PWA_PROMPT__ = null;
+          window.__GP_PWA_INSTALLED__ = true;
+          try { window.dispatchEvent(new Event('gp:pwa-installed')); } catch (_) {}
+        });
+      })();
+    </script>
+    <link rel="canonical" href="https://goldprice.day/" />
+    <link rel="alternate" hreflang="ar" href="https://goldprice.day/" />
+    <link rel="alternate" hreflang="en" href="https://goldprice.day/en" />
+    <link rel="alternate" hreflang="x-default" href="https://goldprice.day/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="أسعار الذهب | Gold Price" />
+    <meta property="og:url" content="https://goldprice.day/" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:title" content="أسعار الذهب | Gold Price — أسعار الذهب اليوم في مصر والسعودية والعالم مباشر" />
+    <meta property="og:description" content="أسعار الذهب في مصر والسعودية والإمارات و64 دولة لحظة بلحظة، أسعار السبائك والفضة والعملات، حاسبات المصنعية والزكاة، وسوق الصاغة." />
+    <meta property="og:image" content="https://goldprice.day/og-goldprice.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="أسعار الذهب | Gold Price" />
+    <meta name="twitter:description" content="أسعار الذهب في مصر والسعودية والإمارات و64 دولة لحظة بلحظة، أسعار السبائك والفضة والعملات، حاسبات المصنعية والزكاة، وسوق الصاغة." />
+    <meta name="twitter:image" content="https://goldprice.day/og-goldprice.png" />
+    <title>أسعار الذهب | Gold Price — أسعار الذهب اليوم في مصر والسعودية والعالم مباشر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
+    <script type="module" crossorigin src="/assets/index-KA3KPtWn.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-CqDke1vM.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-capacitor-DX4z9sr2.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-znkOuv7K.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DWuXwjrq.css">
+  </head>
+  <body class="bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased selection:bg-[#C9A24B]/25 selection:text-[var(--text-primary)]">
+    <div id="root">
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#050506;color:#F5F6F8;font-family:system-ui,-apple-system,sans-serif;padding:24px;text-align:center;box-sizing:border-box;">
+        <div style="width:54px;height:54px;border-radius:18px;border:1px solid rgba(201,162,75,0.5);background:linear-gradient(145deg,#181611,#0A0A0D);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;letter-spacing:0.04em;color:#DFBE6F;">GP</div>
+        <div style="font-size:14px;font-weight:800;color:#F5F6F8;letter-spacing:0.08em;">GOLDPRICE</div>
+        <div style="width:140px;height:3px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;">
+          <div style="width:45%;height:100%;border-radius:999px;background:linear-gradient(90deg,#8E691E,#DFBE6F);animation:gpBootSlide 1.3s ease-in-out infinite;"></div>
+        </div>
+        <div style="font-size:12px;color:#9CA3AF;font-weight:600;">Loading Live Gold &amp; Market Prices...</div>
+        <div id="gp-boot-slow-hint" style="display:none;flex-direction:column;align-items:center;gap:10px;margin-top:8px;">
+          <div style="font-size:11.5px;color:#C9A24B;">Still loading — tap Retry if your connection is slow</div>
+          <button type="button" onclick="window.location.reload()" style="padding:8px 18px;border-radius:12px;border:1px solid rgba(201,162,75,0.55);background:#14151C;color:#F5F6F8;font-weight:700;font-size:12px;cursor:pointer;">Retry / إعادة المحاولة</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

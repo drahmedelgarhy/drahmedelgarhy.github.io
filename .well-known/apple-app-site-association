@@ -1,0 +1,30 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "REPLACE_APPLE_TEAM_ID.day.goldprice.app",
+        "paths": [
+          "/",
+          "/gold-prices*",
+          "/silver-prices*",
+          "/prices*",
+          "/bullion*",
+          "/tools*",
+          "/cryptocurrencies*",
+          "/signals*",
+          "/chart-analyst*",
+          "/technical-analysis*",
+          "/watchlist",
+          "/portfolio",
+          "/calendar",
+          "/news*",
+          "/academy*",
+          "/library*",
+          "/al-sagha*",
+          "/en*"
+        ]
+      }
+    ]
+  }
+}

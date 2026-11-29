@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050506" />
+    <title>GOLDPRICE — غير متصل بالإنترنت | Offline</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+        background-color: #050506;
+        background-image:
+          radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 168, 71, 0.14), transparent 70%),
+          radial-gradient(ellipse 55% 40% at 15% 20%, rgba(214, 218, 226, 0.06), transparent 65%);
+        color: #f6f7f9;
+      }
+      .card {
+        max-width: 520px;
+        width: 100%;
+        background: linear-gradient(162deg, #13141b 0%, #0a0a0e 100%);
+        border: 1px solid rgba(212, 168, 71, 0.35);
+        border-radius: 24px;
+        padding: 34px 28px;
+        text-align: center;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .logo {
+        width: 78px;
+        height: 78px;
+        object-fit: contain;
+        margin-bottom: 16px;
+        filter: drop-shadow(0 8px 20px rgba(212, 168, 71, 0.25));
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        color: #edd494;
+      }
+      p {
+        margin: 0 0 16px;
+        font-size: 14px;
+        line-height: 1.75;
+        color: #d0d4dc;
+      }
+      .notice {
+        background: rgba(212, 168, 71, 0.08);
+        border: 1px solid rgba(212, 168, 71, 0.32);
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 12.5px;
+        color: #f2df9f;
+        margin-bottom: 22px;
+      }
+      .btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #f0da9b 0%, #d4a847 50%, #9e7620 100%);
+        color: #050506;
+        border: 1px solid rgba(240, 218, 155, 0.5);
+        border-radius: 12px;
+        padding: 12px 26px;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(212, 168, 71, 0.24);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img src="/assets/goldprice/processed/goldprice-gp-icon.png" alt="GOLDPRICE" width="78" height="78" class="logo" />
+      <h1>الاتصال بالإنترنت منقطع حالياً</h1>
+      <p>
+        تعذر الاتصال بخوادم <strong>GOLDPRICE (goldprice.day)</strong>. تتطلب أسعار الذهب العالمية والمحلية وأسعار الصرف اتصالاً حياً بالإنترنت لضمان دقة التسعير.
+      </p>
+      <div class="notice">
+        <strong>مبدأ النزاهة المالية:</strong> لا تقوم المنصة بعرض أسعار قديمة أو مخزنة على أنها أسعار لحظية عند انقطاع الاتصال.
+        <br />
+        <span dir="ltr" style="display:inline-block;margin-top:4px;color:#d6dae2;">
+          Offline notice: Live spot &amp; local bullion quotes require active connectivity; cached rates are never presented as live.
+        </span>
+      </div>
+      <button class="btn" onclick="window.location.reload()">إعادة المحاولة / Retry Connection</button>
+    </main>
+  </body>
+</html>
